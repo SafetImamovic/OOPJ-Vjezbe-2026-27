@@ -19,6 +19,31 @@ Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOP
 | --- | ------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
 | 09  | [Nullable, dekonstrukcija, atributi, pokazivači](09-Vjezbe/09%20-%20Nullable,%20Atributi,%20Pokazivaci.md) | 8 (str. 321-376) | [NullableDemo](09-Vjezbe/NullableDemo), [Dekonstrukcija](09-Vjezbe/Dekonstrukcija), [Atributi](09-Vjezbe/Atributi), [Pokazivaci](09-Vjezbe/Pokazivaci) |
 
+## Preuzimanje i pokretanje
+
+Klonirajte repozitorij (potreban je [Git](https://git-scm.com/downloads)):
+
+```bash
+git clone https://github.com/SafetImamovic/OOPJ-Vjezbe-2026-27.git
+cd OOPJ-Vjezbe-2026-27
+```
+
+Pokretanje primjera, npr. iz vježbe 09:
+
+```bash
+cd 09-Vjezbe/NullableDemo
+dotnet run
+```
+
+Nove vježbe se dodaju svake sedmice. Da preuzmete najnovije materijale, u folderu repozitorija pokrenite:
+
+```bash
+git pull
+```
+
+> [!TIP]
+> Vlastita rješenja pišite u zaseban folder ili kopiju projekta. Ako mijenjate fajlove iz repozitorija, `git pull` može javiti konflikt; tada izmjene sačuvajte sa `git stash`, pa ponovo pokrenite `git pull`.
+
 ## Kako koristiti
 
 - Prije svake vježbe pročitajte odgovarajuće poglavlje knjige.
