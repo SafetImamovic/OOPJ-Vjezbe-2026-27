@@ -2,7 +2,7 @@
 
 _Univerzitet u Zenici - Politehnički fakultet_
 
-Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOPJ)**. Vježbe prate udžbenik iz [literature](#literatura). Ovaj repozitorij obuhvata **vježbe 9-15** (druga polovina semestra); prvih osam vježbi vodio je asistent Tabak.
+Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOPJ)**. Vježbe prate udžbenik iz [literature](#literatura). Ovaj repozitorij obuhvata **vježbe 9-15** (druga polovina semestra); prvih osam vježbi vodio je asistent Tabak (do odjeljka 7.1 Delegati), a ovdje nastavljamo od odjeljka 7.2.
 
 ## Nastavnički tim
 
@@ -17,7 +17,7 @@ Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOP
 
 | #   | Vježba                                                                                                  | Poglavlje knjige | Kod                                                                                              |
 | --- | ------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
-| 09  | [Nullable, dekonstrukcija, atributi, pokazivači](09-Vjezbe/09%20-%20Nullable,%20Atributi,%20Pokazivaci.md) | 8 (str. 321-376) | [NullableDemo](09-Vjezbe/NullableDemo), [Dekonstrukcija](09-Vjezbe/Dekonstrukcija), [Atributi](09-Vjezbe/Atributi), [Pokazivaci](09-Vjezbe/Pokazivaci) |
+| 09  | [Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) | 7.2-7.3 (str. 258-274) | [Dogadjaji](09-Vjezbe/Dogadjaji), [Lambde](09-Vjezbe/Lambde), [Narudzbe](09-Vjezbe/Narudzbe) |
 
 ## Preuzimanje i pokretanje
 
@@ -28,10 +28,12 @@ git clone https://github.com/SafetImamovic/OOPJ-Vjezbe-2026-27.git
 cd OOPJ-Vjezbe-2026-27
 ```
 
+Bez Gita: na GitHubu kliknite **Code → Download ZIP** i raspakujte arhivu.
+
 Pokretanje primjera, npr. iz vježbe 09:
 
 ```bash
-cd 09-Vjezbe/NullableDemo
+cd 09-Vjezbe/Dogadjaji
 dotnet run
 ```
 
@@ -63,4 +65,4 @@ Udžbenik: _[Objektno-orijentisano programiranje u C#](https://drive.google.com/
 
 | #   | Poglavlje                     | Bilješke za vježbe |
 | --- | ----------------------------- | ------------------ |
-| 8   | Napredne jezičke mogućnosti   | [09 - Nullable, Atributi, Pokazivači](09-Vjezbe/09%20-%20Nullable,%20Atributi,%20Pokazivaci.md) |
+| 7   | Delegati, događaji, lambda izrazi i izuzeci | [09 - Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) |
