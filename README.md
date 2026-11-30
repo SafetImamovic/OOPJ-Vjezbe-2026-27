@@ -6,17 +6,17 @@ Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOP
 
 ## Nastavnički tim
 
-| Uloga     | Ime                          |
-| --------- | ---------------------------- |
-| Profesor  | doc. dr. Adnan Dželihodžić   |
-| Asistent  | mr. viši as. Edin Tabak      |
-| Asistent  | Safet Imamović, s.i.p.       |
-| Asistent  | Imad Buljić, s.i.p.          |
+| Uloga    | Ime                        |
+| -------- | -------------------------- |
+| Profesor | doc. dr. Adnan Dželihodžić |
+| Asistent | mr. viši as. Edin Tabak    |
+| Asistent | Safet Imamović, s.i.p.     |
+| Asistent | Imad Buljić, s.i.p.        |
 
 ## Vježbe
 
-| #   | Vježba                                                                                                  | Poglavlje knjige | Kod                                                                                              |
-| --- | ------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
+| #   | Vježba                                                                            | Poglavlje knjige       | Kod                                                                                          |
+| --- | --------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
 | 09  | [Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) | 7.2-7.3 (str. 258-274) | [Dogadjaji](09-Vjezbe/Dogadjaji), [Lambde](09-Vjezbe/Lambde), [Narudzbe](09-Vjezbe/Narudzbe) |
 
 ## Preuzimanje i pokretanje
@@ -59,10 +59,46 @@ git pull
 - [.NET SDK](https://dotnet.microsoft.com/en-us/download) - verzija 10 (projekti ciljaju `net10.0`). Provjerite sa `dotnet --version`.
 - Razvojno okruženje po izboru (Rider, Visual Studio, VS Code, **Neovim**, **Vim**...).
 
+## Predaja rješenja (opcionalno)
+
+Predaja rješenja **nije obavezna** i ne utiče na ocjenu. Ako želite povratnu informaciju na svoj kod, pošaljite ga kao pull request (PR).Ja će pregledati kod i ostaviti komentare, a zatim će PR **zatvoriti bez spajanja (merge)**. Repozitorij ostaje bez studentskih rješenja, a komentari ostaju vidljivi u zatvorenom PR-u.
+
+> [!NOTE]
+> Repozitorij je javan, pa su vaš GitHub username i kod u PR-u vidljivi svima.
+
+Jednom (potreban je GitHub nalog): na GitHubu kliknite **Fork**, pa:
+
+```bash
+git clone https://github.com/<vas-username>/OOPJ-Vjezbe-2026-27.git
+cd OOPJ-Vjezbe-2026-27
+git remote add upstream https://github.com/SafetImamovic/OOPJ-Vjezbe-2026-27.git
+```
+
+Za svaku vježbu napravite novu granu od najnovijih materijala:
+
+```bash
+git fetch upstream
+git switch -c vjezba-09 upstream/master
+```
+
+Rješenje stavite **isključivo** u `NN-Vjezbe/Rjesenja/<vas-github-username>/` (username tačno kao na GitHubu, ista velika/mala slova), npr.:
+
+```
+09-Vjezbe/Rjesenja/<vas-github-username>/Zalihe/Zalihe.csproj
+```
+
+```bash
+git add 09-Vjezbe/Rjesenja/<vas-github-username>
+git commit -m "Vjezba 09: Zalihe"
+git push -u origin vjezba-09
+```
+
+Na GitHubu kliknite **Compare & pull request** i popunite šablon. Automatska provjera odbija PR koji mijenja fajlove izvan vašeg foldera, i pokreće `dotnet build` za vaše projekte. Prvi PR čeka da asistent odobri pokretanje provjere.
+
 ## Literatura
 
 Udžbenik: _[Objektno-orijentisano programiranje u C#](https://drive.google.com/file/d/147NhnQXFdNU0tCiPAq5A9dOqe3ugBGC3/view)_ (Dželihodžić, Hadžajlić, Tabak, 2. izdanje).
 
-| #   | Poglavlje                     | Bilješke za vježbe |
-| --- | ----------------------------- | ------------------ |
+| #   | Poglavlje                                   | Bilješke za vježbe                                                                     |
+| --- | ------------------------------------------- | -------------------------------------------------------------------------------------- |
 | 7   | Delegati, događaji, lambda izrazi i izuzeci | [09 - Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) |

@@ -1,0 +1,53 @@
+# Provjera studentskih rješenja poslanih kao pull request iz forka.
+# Okida se na `pull_request` (ne `pull_request_target`): kod iz forka
+# dobija samo read-only token i nema pristup tajnama.
+name: Provjera rješenja
+
+on:
+        pull_request:
+                branches: [master]
+
+permissions:
+        contents: read
+
+jobs:
+        provjera:
+                # Članovi tima mijenjaju materijale direktno; provjera je za studente.
+                if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
+                runs-on: ubuntu-latest
+                env:
+                        AUTOR: ${{ github.event.pull_request.user.login }}
+                        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+                        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+                steps:
+                        - uses: actions/checkout@v4
+                          with:
+                                  fetch-depth: 0
+
+                        - name: Fajlovi samo u Rjesenja/<username>/
+                          run: |
+                                  van=$(git -c core.quotePath=false diff --name-only --no-renames "$BASE_SHA...$HEAD_SHA" \
+                                          | grep -Ev "^[0-9]{2}-Vjezbe/Rjesenja/$AUTOR/" || true)
+                                  if [ -n "$van" ]; then
+                                          echo "::error::Rješenja idu samo u NN-Vjezbe/Rjesenja/$AUTOR/ (tačno kao GitHub username). Fajlovi izvan tog foldera:"
+                                          echo "$van"
+                                          exit 1
+                                  fi
+
+                        - uses: actions/setup-dotnet@v4
+                          with:
+                                  dotnet-version: "10.0.x"
+
+                        - name: dotnet build
+                          run: |
+                                  shopt -s globstar nullglob
+                                  projekti=([0-9][0-9]-Vjezbe/Rjesenja/"$AUTOR"/**/*.csproj)
+                                  if [ ${#projekti[@]} -eq 0 ]; then
+                                          echo "::notice::Nema .csproj projekata u Rjesenja/$AUTOR/, build preskočen."
+                                          exit 0
+                                  fi
+                                  for p in "${projekti[@]}"; do
+                                          echo "::group::$p"
+                                          dotnet build "$p"
+                                          echo "::endgroup::"
+                                  done
