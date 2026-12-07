@@ -18,6 +18,7 @@ Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOP
 | #   | Vježba                                                                            | Poglavlje knjige       | Kod                                                                                          |
 | --- | --------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
 | 09  | [Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) | 7.2-7.3 (str. 258-274) | [Dogadjaji](09-Vjezbe/Dogadjaji), [Lambde](09-Vjezbe/Lambde), [Narudzbe](09-Vjezbe/Narudzbe) |
+| 10  | [Izuzeci, nullable tipovi i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) | 7.7, 8.2-8.4 (str. 281-337) | [Izuzeci](10-Vjezbe/Izuzeci), [Ocjene](10-Vjezbe/Ocjene), [NullableDemo](10-Vjezbe/NullableDemo), [Prosirenja](10-Vjezbe/Prosirenja), [StablaIAnonimniTipovi](10-Vjezbe/StablaIAnonimniTipovi) |
 
 ## Preuzimanje i pokretanje
 
@@ -101,4 +102,5 @@ Udžbenik: _[Objektno-orijentisano programiranje u C#](https://drive.google.com/
 
 | #   | Poglavlje                                   | Bilješke za vježbe                                                                     |
 | --- | ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 7   | Delegati, događaji, lambda izrazi i izuzeci | [09 - Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) |
+| 7   | Delegati, događaji, lambda izrazi i izuzeci | [09 - Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md), [10 - Izuzeci, nullable i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) |
+| 8   | Napredne jezičke mogućnosti | [10 - Izuzeci, nullable i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) (8.2-8.4) |
