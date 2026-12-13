@@ -558,29 +558,6 @@ static string Izvrsi(string[] args) => args switch
 > Ispis: `-5: led`, `10: hladno`, `20: ugodno`, `30: vruće`. Grane se provjeravaju redom, pa svaka smije provjeravati samo gornju granicu. Kad `<= 15` dođe prva, ona "pojede" i sve negativne brojeve, pa kompajler za `< 0` javlja grešku CS8510 (grana je već obrađena prethodnom). Bez `_` izraz nije iscrpan: kompajler daje upozorenje CS8509, a za 30 se pri izvršavanju baca `SwitchExpressionException`.
 
 > [!TIP]
-> **Isprobajmo zajedno:** napišite zapise `Grad(string Naziv, int Stanovnika)` i `Firma(string Naziv, Grad? Sjediste)` i napravite tri firme: jednu sa sjedištem u Sarajevu (275 000 stanovnika), jednu u Kaknju (37 000) i jednu bez sjedišta (`null`). Obrascem svojstva za svaku firmu ispišite da li je iz grada sa više od 100 000 stanovnika. Zatim obrazac zamijenite "klasičnim" uslovom `f.Sjediste.Stanovnika > 100_000`. Šta javlja `dotnet build`, a šta se desi pri pokretanju?
-
-> [!check]- Odgovor
-> ```csharp
-> Firma[] firme =
-> [
->     new("Alfa", new Grad("Sarajevo", 275_000)),
->     new("Beta", new Grad("Kakanj", 37_000)),
->     new("Gama", null),
-> ];
->
-> foreach (Firma f in firme)
-> {
->     bool velikiGrad = f is { Sjediste.Stanovnika: > 100_000 };
->     Console.WriteLine($"{f.Naziv}: {velikiGrad}");
-> }
->
-> record Grad(string Naziv, int Stanovnika);
-> record Firma(string Naziv, Grad? Sjediste);
-> ```
-> Ispis: `Alfa: True`, `Beta: False`, `Gama: False`. Sa "klasičnim" uslovom kompajler javlja upozorenje CS8602 (`Dereference of a possibly null reference`), jer je `Sjediste` tipa `Grad?`. Program se prevede, ali za firmu `Gama` baca `NullReferenceException`. Ispravna "klasična" verzija je `f.Sjediste?.Stanovnika > 100_000`, a obrazac svojstva tu provjeru radi sam.
-
-> [!TIP]
 > **Isprobajmo zajedno:** napišite metodu `string Opisi(int[] niz)` koja izrazom `switch` sa obrascima liste vraća `"prazan"` za prazan niz, `"samo X"` za niz od jednog elementa, `"počinje nulom"` ako je prvi element 0, a inače `"PRVI..ZADNJI"`. Ispišite rezultat za `[]`, `[7]`, `[0, 4, 2]` i `[3, 1, 9]`. Treba li vam grana `_`? Zatim pokušajte obrascem `[.., 2, ..]` provjeriti da li niz sadrži 2 i pokrenite `dotnet build`.
 
 > [!check]- Odgovor
