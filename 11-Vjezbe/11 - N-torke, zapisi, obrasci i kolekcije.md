@@ -375,27 +375,27 @@ var popust = cijena with { Vrijednost = 10m };
 ### Isprobajmo zajedno
 
 > [!TIP]
-> **Isprobajmo zajedno:** pokrenite kod:
-> ```csharp
-> var s1 = new Student("Ajna", "Hodžić", "PF-1234");
-> var s2 = new Student("Ajna", "Hodžić", "PF-1234");
-> Console.WriteLine(s1 == s2);
-> Console.WriteLine(ReferenceEquals(s1, s2));
->
-> record Student(string Ime, string Prezime, string Indeks);
-> ```
-> Zatim zapis zamijenite ovom klasom i pokrenite ponovo. Šta se promijenilo? Na kraju u obje verzije dodajte red `s1.Prezime = "Begić";`.
-> ```csharp
-> class Student(string ime, string prezime, string indeks)
-> {
->     public string Ime { get; set; } = ime;
->     public string Prezime { get; set; } = prezime;
->     public string Indeks { get; set; } = indeks;
-> }
-> ```
+> **Isprobajmo zajedno:** napišite zapis `Knjiga(string Naslov, string Autor, int Godina)` i napravite dvije knjige sa istim podacima. Ispišite prvu knjigu, `k1 == k2` i `ReferenceEquals(k1, k2)`. Zatim zapis zamijenite klasom sa istim konstruktorom i svojstvima `{ get; set; }` i pokrenite ponovo. Šta se promijenilo? Na kraju u obje verzije pokušajte `k1.Godina = 2025;`.
 
 > [!check]- Odgovor
-> Sa `record`: `s1 == s2` je `True`, a `ReferenceEquals` je `False`. Dva objekta imaju iste vrijednosti. Sa `class` su oba `False`, jer `==` za klasu poredi reference. `s1.Prezime = "Begić";` za zapis daje grešku CS8852 (svojstvo je `init`), a za klasu sa `{ get; set; }` prolazi.
+> ```csharp
+> var k1 = new Knjiga("Na Drini ćuprija", "Ivo Andrić", 1945);
+> var k2 = new Knjiga("Na Drini ćuprija", "Ivo Andrić", 1945);
+> Console.WriteLine(k1);
+> Console.WriteLine(k1 == k2);
+> Console.WriteLine(ReferenceEquals(k1, k2));
+>
+> record Knjiga(string Naslov, string Autor, int Godina);
+>
+> // druga verzija:
+> // class Knjiga(string naslov, string autor, int godina)
+> // {
+> //     public string Naslov { get; set; } = naslov;
+> //     public string Autor { get; set; } = autor;
+> //     public int Godina { get; set; } = godina;
+> // }
+> ```
+> Sa `record` se ispisuje `Knjiga { Naslov = Na Drini ćuprija, Autor = Ivo Andrić, Godina = 1945 }`, `True`, `False`: dva objekta, iste vrijednosti. Sa `class` se ispisuje samo `Knjiga` (naslijeđeni `ToString`), pa `False`, `False`, jer `==` za klasu poredi reference. `k1.Godina = 2025;` za zapis daje grešku CS8852 (svojstvo je `init`), a za klasu prolazi.
 
 > [!TIP]
 > **Isprobajmo zajedno:** prije pokretanja pogodite šta ispisuju ova dva reda, pa provjerite:
@@ -540,71 +540,65 @@ static string Izvrsi(string[] args) => args switch
 ### Isprobajmo zajedno
 
 > [!TIP]
-> **Isprobajmo zajedno:** pokrenite kod:
-> ```csharp
-> Console.WriteLine(Ocjena(87));
-> Console.WriteLine(Ocjena(30));
->
-> static int Ocjena(int bodovi) => bodovi switch
-> {
->     >= 95 => 10,
->     >= 85 => 9,
->     >= 75 => 8,
->     >= 65 => 7,
->     >= 55 => 6,
->     _ => 5,
-> };
-> ```
-> Zatim premjestite granu `>= 55 => 6` na prvo mjesto i pokrenite `dotnet build`. Koju grešku javlja kompajler? Vratite granu i obrišite `_ => 5`. Šta javlja sada i šta se desi pri pozivu `Ocjena(30)`?
+> **Isprobajmo zajedno:** napišite metodu `string Vrijeme(int stepeni)` koja izrazom `switch` sa relacijskim obrascima vraća `"led"` ispod 0, `"hladno"` do 15, `"ugodno"` do 25 i `"vruće"` iznad toga. Ispišite rezultat za -5, 10, 20 i 30. Zatim zamijenite mjesta prve dvije grane i pokrenite `dotnet build`. Koju grešku javlja kompajler? Vratite grane i obrišite granu `_`. Šta javlja sada i šta se desi pri pozivu `Vrijeme(30)`?
 
 > [!check]- Odgovor
-> Grana `>= 55` na prvom mjestu "pojede" `>= 95`, `>= 85` itd., pa kompajler javlja grešku CS8510 (grana je već obrađena prethodnom). Bez `_` izraz nije iscrpan: kompajler daje upozorenje CS8509, a za 30 se pri izvršavanju baca `SwitchExpressionException`.
+> ```csharp
+> foreach (int t in new[] { -5, 10, 20, 30 })
+>     Console.WriteLine($"{t}: {Vrijeme(t)}");
+>
+> static string Vrijeme(int stepeni) => stepeni switch
+> {
+>     < 0 => "led",
+>     <= 15 => "hladno",
+>     <= 25 => "ugodno",
+>     _ => "vruće",
+> };
+> ```
+> Ispis: `-5: led`, `10: hladno`, `20: ugodno`, `30: vruće`. Grane se provjeravaju redom, pa svaka smije provjeravati samo gornju granicu. Kad `<= 15` dođe prva, ona "pojede" i sve negativne brojeve, pa kompajler za `< 0` javlja grešku CS8510 (grana je već obrađena prethodnom). Bez `_` izraz nije iscrpan: kompajler daje upozorenje CS8509, a za 30 se pri izvršavanju baca `SwitchExpressionException`.
 
 > [!TIP]
-> **Isprobajmo zajedno:** pokrenite kod:
+> **Isprobajmo zajedno:** napišite zapise `Grad(string Naziv, int Stanovnika)` i `Firma(string Naziv, Grad? Sjediste)` i napravite tri firme: jednu sa sjedištem u Sarajevu (275 000 stanovnika), jednu u Kaknju (37 000) i jednu bez sjedišta (`null`). Obrascem svojstva za svaku firmu ispišite da li je iz grada sa više od 100 000 stanovnika. Zatim obrazac zamijenite "klasičnim" uslovom `f.Sjediste.Stanovnika > 100_000`. Šta javlja `dotnet build`, a šta se desi pri pokretanju?
+
+> [!check]- Odgovor
 > ```csharp
-> Student[] studenti =
+> Firma[] firme =
 > [
->     new("Ajna", new Adresa("Zenica", "72000"), 9.1),
->     new("Tarik", new Adresa("Kakanj", "72240"), 7.8),
->     new("Emina", null, 8.4),
+>     new("Alfa", new Grad("Sarajevo", 275_000)),
+>     new("Beta", new Grad("Kakanj", 37_000)),
+>     new("Gama", null),
 > ];
 >
-> foreach (Student s in studenti)
+> foreach (Firma f in firme)
 > {
->     string dom = s is { Adresa.Grad: not "Zenica", Prosjek: >= 7.5 } ? "pravo na dom" : "-";
->     Console.WriteLine($"{s.Ime}: {dom}");
+>     bool velikiGrad = f is { Sjediste.Stanovnika: > 100_000 };
+>     Console.WriteLine($"{f.Naziv}: {velikiGrad}");
 > }
 >
-> record Adresa(string Grad, string PostanskiBroj);
-> record Student(string Ime, Adresa? Adresa, double Prosjek);
+> record Grad(string Naziv, int Stanovnika);
+> record Firma(string Naziv, Grad? Sjediste);
 > ```
-> Zatim obrazac zamijenite "klasičnim" uslovom `s.Adresa.Grad != "Zenica" && s.Prosjek >= 7.5`. Šta javlja `dotnet build`, a šta se desi pri pokretanju?
-
-> [!check]- Odgovor
-> Kompajler javlja upozorenje CS8602 (`Dereference of a possibly null reference`) jer je `Adresa` tipa `Adresa?`. Program se prevede, ali za Eminu baca `NullReferenceException`. Ispravna "klasična" verzija je `s.Adresa?.Grad`, a obrazac svojstva tu provjeru radi sam.
+> Ispis: `Alfa: True`, `Beta: False`, `Gama: False`. Sa "klasičnim" uslovom kompajler javlja upozorenje CS8602 (`Dereference of a possibly null reference`), jer je `Sjediste` tipa `Grad?`. Program se prevede, ali za firmu `Gama` baca `NullReferenceException`. Ispravna "klasična" verzija je `f.Sjediste?.Stanovnika > 100_000`, a obrazac svojstva tu provjeru radi sam.
 
 > [!TIP]
-> **Isprobajmo zajedno:** prije pokretanja pogodite šta ispisuju ova tri reda, pa provjerite:
-> ```csharp
-> Console.WriteLine(Izvrsi(["upisi", "Ajna"]));
-> Console.WriteLine(Izvrsi(["pomoc"]));
-> Console.WriteLine(Izvrsi(["UPISI", "Ajna", "Hodžić"]));
->
-> static string Izvrsi(string[] args) => args switch
-> {
->     ["upisi", var ime, var prezime] => $"Upisan: {ime} {prezime}",
->     ["pomoc", .. var ostalo] => $"Pomoć za: {string.Join(' ', ostalo)}",
->     [] => "Prazna komanda.",
->     _ => "Nepoznata komanda.",
-> };
-> ```
-> Zatim na početak dodajte `int[] niz = [1, 2, 3];` i `Console.WriteLine(niz is [.., 2, ..]);` i pokrenite `dotnet build`.
+> **Isprobajmo zajedno:** napišite metodu `string Opisi(int[] niz)` koja izrazom `switch` sa obrascima liste vraća `"prazan"` za prazan niz, `"samo X"` za niz od jednog elementa, `"počinje nulom"` ako je prvi element 0, a inače `"PRVI..ZADNJI"`. Ispišite rezultat za `[]`, `[7]`, `[0, 4, 2]` i `[3, 1, 9]`. Treba li vam grana `_`? Zatim pokušajte obrascem `[.., 2, ..]` provjeriti da li niz sadrži 2 i pokrenite `dotnet build`.
 
 > [!check]- Odgovor
-> - `["upisi", "Ajna"]`: `"Nepoznata komanda."` Obrazac traži tačno tri elementa, a nijedna druga grana ne počinje sa `"upisi"`.
-> - `["pomoc"]`: `"Pomoć za: "`. `..` se poklapa i sa nula elemenata, pa je `ostalo` prazan niz.
-> - `["UPISI", ...]`: `"Nepoznata komanda."` Obrazac konstante poredi stringove tačno, uključujući velika i mala slova.
+> ```csharp
+> int[][] nizovi = [[], [7], [0, 4, 2], [3, 1, 9]];
+> foreach (int[] n in nizovi)
+>     Console.WriteLine(Opisi(n));
+>
+> static string Opisi(int[] niz) => niz switch
+> {
+>     [] => "prazan",
+>     [var x] => $"samo {x}",
+>     [0, ..] => "počinje nulom",
+>     [var prvi, .., var zadnji] => $"{prvi}..{zadnji}",
+> };
+> ```
+> - Ispis: `prazan`, `samo 7`, `počinje nulom`, `3..9`.
+> - Grana `_` nije potrebna: prazan niz, niz od jednog elementa i niz od dva ili više elemenata pokrivaju sve dužine, pa je izraz iscrpan. Niz `[0]` daje `"samo 0"`, jer se grane provjeravaju redom.
 > - `[.., 2, ..]`: greška CS8980. Dozvoljen je samo jedan `..` po obrascu liste, jer bi sa dva bilo nejasno koliko elemenata pokriva koji. Za "sadrži 2" koristimo `niz.Contains(2)`.
 
 ---
