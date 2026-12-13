@@ -19,6 +19,7 @@ Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOP
 | --- | --------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
 | 09  | [Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md) | 7.2-7.3 (str. 258-274) | [Dogadjaji](09-Vjezbe/Dogadjaji), [Lambde](09-Vjezbe/Lambde), [Narudzbe](09-Vjezbe/Narudzbe) |
 | 10  | [Izuzeci, nullable tipovi i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) | 7.7, 8.2-8.4 (str. 281-337) | [Izuzeci](10-Vjezbe/Izuzeci), [Ocjene](10-Vjezbe/Ocjene), [NullableDemo](10-Vjezbe/NullableDemo), [Prosirenja](10-Vjezbe/Prosirenja), [StablaIAnonimniTipovi](10-Vjezbe/StablaIAnonimniTipovi) |
+| 11  | [N-torke, zapisi, obrasci i kolekcije](11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md) | 8.5-8.7, 10 (str. 338-361, 434-478) | [NTorke](11-Vjezbe/NTorke), [Zapisi](11-Vjezbe/Zapisi), [Obrasci](11-Vjezbe/Obrasci), [Kolekcije](11-Vjezbe/Kolekcije), [Statistika](11-Vjezbe/Statistika), [Evidencija](11-Vjezbe/Evidencija), [Postfiks](11-Vjezbe/Postfiks) |
 
 ## Preuzimanje i pokretanje
 
@@ -103,4 +104,5 @@ Udžbenik: _[Objektno-orijentisano programiranje u C#](https://drive.google.com/
 | #   | Poglavlje                                   | Bilješke za vježbe                                                                     |
 | --- | ------------------------------------------- | -------------------------------------------------------------------------------------- |
 | 7   | Delegati, događaji, lambda izrazi i izuzeci | [09 - Događaji i lambda izrazi](09-Vjezbe/09%20-%20Dogadjaji%20i%20lambda%20izrazi.md), [10 - Izuzeci, nullable i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) |
-| 8   | Napredne jezičke mogućnosti | [10 - Izuzeci, nullable i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) (8.2-8.4) |
+| 8   | Napredne jezičke mogućnosti | [10 - Izuzeci, nullable i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) (8.2-8.4), [11 - N-torke, zapisi, obrasci i kolekcije](11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md) (8.5-8.7) |
+| 10  | Kolekcije | [11 - N-torke, zapisi, obrasci i kolekcije](11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md) |
