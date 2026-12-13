@@ -593,14 +593,14 @@ Sve kolekcije dijele interfejse: na vrhu je `IEnumerable<T>` (samo obilazak, `fo
 
 **Koliko koja operacija košta** (knjiga, tabela 10.2, skraćeno):
 
-| Kolekcija | Dodaj | Pristup po indeksu | Traži vrijednost | Redoslijed pri obilasku |
-| --------- | ----- | ------------------ | ---------------- | ----------------------- |
-| `List<T>` | O(1)* na kraj, O(n) u sredinu | O(1) | O(n) | redoslijed dodavanja |
-| `Dictionary<K,V>` | O(1)* | - | O(1) po ključu | nije definisan |
-| `HashSet<T>` | O(1)* | - | O(1) | nije definisan |
-| `SortedSet<T>` | O(log n) | - | O(log n) | sortiran |
-| `Queue<T>` | O(1)* | - | O(n) | FIFO |
-| `Stack<T>` | O(1)* | - | O(n) | LIFO |
+| Kolekcija         | Dodaj                         | Pristup po indeksu | Traži vrijednost | Redoslijed pri obilasku |
+| ----------------- | ----------------------------- | ------------------ | ---------------- | ----------------------- |
+| `List<T>`         | O(1)* na kraj, O(n) u sredinu | O(1)               | O(n)             | redoslijed dodavanja    |
+| `Dictionary<K,V>` | O(1)*                         | -                  | O(1) po ključu   | nije definisan          |
+| `HashSet<T>`      | O(1)*                         | -                  | O(1)             | nije definisan          |
+| `SortedSet<T>`    | O(log n)                      | -                  | O(log n)         | sortiran                |
+| `Queue<T>`        | O(1)*                         | -                  | O(n)             | FIFO                    |
+| `Stack<T>`        | O(1)*                         | -                  | O(n)             | LIFO                    |
 
 \* amortizovano: povremeno se interni niz povećava i kopira (O(n)), ali je prosječna cijena konstantna.
 
@@ -802,63 +802,45 @@ Tri pitanja (knjiga, odjeljak 10.15): kako pristupam elementima (po indeksu, po 
 ### Isprobajmo zajedno
 
 > [!TIP]
-> **Isprobajmo zajedno:** umotajte kod u `try`/`catch` i u `catch` bloku ispišite izuzetak i listu. Koliko petica je uklonjeno?
-> ```csharp
-> List<int> ocjene = [8, 5, 9, 5, 10];
-> foreach (int o in ocjene)
->     if (o == 5)
->         ocjene.Remove(o);
-> ```
-> Zatim petlju zamijenite jednim pozivom `RemoveAll`.
-
-> [!check]- Odgovor
-> Baca se `InvalidOperationException: Collection was modified; enumeration operation may not execute.`, a lista je `8, 9, 5, 10`: prva petica je uklonjena, a izuzetak nastaje tek kad petlja pokuša preći na sljedeći element. Kolekcija je ostala **napola izmijenjena**, što je gore od same greške. Ispravno: `ocjene.RemoveAll(o => o == 5);`.
-
-> [!TIP]
-> **Isprobajmo zajedno:** dat je rječnik:
-> ```csharp
-> var poeni = new Dictionary<string, int> { ["Amina"] = 92, ["Tarik"] = 74 };
-> ```
-> Izvršite redom ova četiri reda, svaki u svom `try` bloku, i u `catch` ispišite tip i poruku izuzetka:
-> ```csharp
-> poeni["Amina"] = 50;
-> poeni.Add("Amina", 60);
-> Console.WriteLine(poeni["Lejla"]);
-> Console.WriteLine($"{poeni.TryAdd("Amina", 70)} {poeni["Amina"]}");
-> ```
-
-> [!check]- Odgovor
-> ```
-> (bez ispisa: Amina sada ima 50)
-> ArgumentException: An item with the same key has already been added. Key: Amina
-> KeyNotFoundException: The given key 'Lejla' was not present in the dictionary.
-> False 50
-> ```
-> Indekser tiho prepisuje, `Add` odbija duplikat izuzetkom, čitanje nepostojećeg ključa baca izuzetak, a `TryAdd` vraća `false` i ne mijenja ništa (tabela iznad).
-
-> [!TIP]
-> **Isprobajmo zajedno:** koliko elemenata ima svaki skup?
-> ```csharp
-> HashSet<Indeks> zapisi = [new(2024, 16), new(2024, 16)];
-> HashSet<KlasaIndeks> klase = [new(2024, 16), new(2024, 16)];
-> Console.WriteLine($"{zapisi.Count} {klase.Count}");
+> **Isprobajmo zajedno (Two Sum):** napišite metodu `(int I, int J)? DvaZbira(int[] brojevi, int cilj)` koja vraća indekse dva **različita** elementa niza čiji je zbir `cilj`, a `null` ako takvog para nema. Ako ima više parova, vratite prvi na koji naiđete.
 >
-> record Indeks(int Godina, int Broj);
-> class KlasaIndeks(int godina, int broj)
+> | `brojevi` | `cilj` | rezultat |
+> | --------- | ------ | -------- |
+> | `[2, 7, 11, 15]` | 9 | `(0, 1)` |
+> | `[3, 2, 4]` | 6 | `(1, 2)` |
+> | `[3, 3]` | 6 | `(0, 1)` |
+> | `[1, 2, 3]` | 7 | `null` |
+>
+> Rješenje sa dvije ugniježđene petlje je O(n²). Možete li sa **jednim** prolazom kroz niz (O(n))? Koju kolekciju biste koristili?
+
+> [!check]- Odgovor
+> Za svaki broj pitamo: "da li sam već vidio broj koji mi fali do cilja?". Pamtimo `Dictionary<int, int>` (vrijednost → indeks), a traženje u rječniku je O(1):
+> ```csharp
+> Console.WriteLine(Ispisi(DvaZbira([2, 7, 11, 15], 9)));   // [0, 1]
+> Console.WriteLine(Ispisi(DvaZbira([3, 2, 4], 6)));        // [1, 2]
+> Console.WriteLine(Ispisi(DvaZbira([3, 3], 6)));           // [0, 1]
+> Console.WriteLine(Ispisi(DvaZbira([1, 2, 3], 7)));        // nema
+>
+> static (int I, int J)? DvaZbira(int[] brojevi, int cilj)
 > {
->     public int Godina => godina;
->     public int Broj => broj;
+>     var vidjeni = new Dictionary<int, int>();   // vrijednost -> indeks
+>
+>     for (int j = 0; j < brojevi.Length; j++)
+>     {
+>         if (vidjeni.TryGetValue(cilj - brojevi[j], out int i))
+>             return (i, j);
+>
+>         vidjeni[brojevi[j]] = j;
+>     }
+>
+>     return null;
 > }
+>
+> static string Ispisi((int I, int J)? par) => par is (int i, int j) ? $"[{i}, {j}]" : "nema";
 > ```
-
-> [!check]- Odgovor
-> `1 2`. Skup prepoznaje duplikat preko `GetHashCode` i `Equals`. Zapis ih generiše po vrijednostima, a klasa nasljeđuje verzije iz `object`, koje porede reference, pa su za skup to dva različita objekta. Na ovome počiva i zadatak 6.
-
-> [!TIP]
-> **Isprobajmo zajedno:** stavite `"A"`, `"B"` i `"C"` istim redom u jedan `Queue<string>` i jedan `Stack<string>`. Šta ispisuju `string.Join(" ", red)`, `string.Join(" ", stek)` i `Peek()` za oba? Je li se `Count` promijenio nakon `Peek()`?
-
-> [!check]- Odgovor
-> Red ispisuje `A B C`, a stek `C B A`: `foreach` (pa i `string.Join`) obilazi elemente onim redom kojim bi izlazili. `Peek()` vraća `A` za red i `C` za stek. Oba `Count` su i dalje 3, jer `Peek` samo gleda, a `Dequeue`/`Pop` uklanjaju.
+> - Broj u rječnik dodajemo tek **nakon** provjere. Zato se element ne upari sam sa sobom (`[3, 2, 4]` i cilj 6 ne daje `(0, 0)`), a `[3, 3]` ipak radi: druga trojka nađe prvu.
+> - Indekser `vidjeni[...] = j` umjesto `Add`: za ponovljenu vrijednost `Add` bi bacio `ArgumentException`.
+> - U metodi se spajaju sve tri teme: povratni tip je n-torka, `null` znači "nema rješenja" (nullable n-torka), a `Ispisi` je rastavlja pozicijskim obrascem.
 
 ---
 
