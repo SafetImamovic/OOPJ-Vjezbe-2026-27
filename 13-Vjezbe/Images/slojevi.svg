@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">
+  <title>Slojevi projekta Biblioteka</title>
+  <defs>
+    <marker id="strelica-poziva" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+    <marker id="strelica-koristi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b26a00"/></marker>
+  </defs>
+  <rect width="760" height="430" fill="#ffffff"/>
+  <g stroke="#1f5fa8" stroke-width="1.5" fill="#edf4fb">
+    <rect x="20" y="14" width="400" height="54" rx="4"/>
+    <rect x="20" y="102" width="400" height="54" rx="4"/>
+    <rect x="20" y="190" width="400" height="54" rx="4"/>
+    <rect x="20" y="278" width="400" height="54" rx="4"/>
+  </g>
+  <path d="M70 374v36c0 7 67 12 150 12s150-5 150-12v-36" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+  <ellipse cx="220" cy="374" rx="150" ry="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+  <rect x="560" y="102" width="190" height="230" rx="4" fill="#fff5e5" stroke="#b26a00" stroke-width="1.5"/>
+  <g font-size="17" font-weight="700" fill="#111827">
+    <text x="36" y="37">Program.cs</text>
+    <text x="36" y="125">Services</text>
+    <text x="36" y="213">Repositories</text>
+    <text x="36" y="301">Data</text>
+    <text x="655" y="160" text-anchor="middle">Models</text>
+    <text x="220" y="406" text-anchor="middle">SQLite: biblioteka.db</text>
+  </g>
+  <g font-size="13" fill="#374151">
+    <text x="36" y="57">pokreće program, spaja objekte, ispisuje</text>
+    <text x="36" y="145">AppService, IAppService: pravila i izuzeci</text>
+    <text x="36" y="233">KnjigaRepository, Repository&lt;T&gt;: čitanje i upis</text>
+    <text x="36" y="321">AppDbContext: EF Core i migracije</text>
+    <text x="655" y="186" text-anchor="middle">Publikacija, Knjiga,</text>
+    <text x="655" y="205" text-anchor="middle">Autor, KnjigaFormatter</text>
+    <text x="655" y="244" text-anchor="middle">koriste ih svi slojevi,</text>
+    <text x="655" y="263" text-anchor="middle">a oni ne koriste nikoga</text>
+  </g>
+  <g stroke="#1f2937" stroke-width="2" marker-end="url(#strelica-poziva)">
+    <path d="M220 68V100"/><path d="M220 156V188"/><path d="M220 244V276"/><path d="M220 332V362"/>
+  </g>
+  <g font-size="13" fill="#1f2937">
+    <text x="232" y="90">poziva (kroz IAppService)</text><text x="232" y="178">poziva (kroz IRepository&lt;T&gt;)</text><text x="232" y="266">poziva</text><text x="232" y="352">šalje SQL</text>
+  </g>
+  <g stroke="#b26a00" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#strelica-koristi)">
+    <path d="M420 41H655V100"/><path d="M420 129H558"/><path d="M420 217H558"/><path d="M420 305H558"/>
+  </g>
+  <text x="489" y="121" font-size="13" fill="#8a5200" text-anchor="middle">koristi</text>
+</svg>

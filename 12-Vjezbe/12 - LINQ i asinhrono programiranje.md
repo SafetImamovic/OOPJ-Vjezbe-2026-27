@@ -1,6 +1,6 @@
 # 12 - LINQ i asinhrono programiranje
 
-> Knjiga (2. izdanje): poglavlje 12, odjeljci 12.1-12.7 (str. 524-545); poglavlje 11, odjeljci 11.1-11.7 (str. 479-502). Prethodno: [11 - N-torke, zapisi, obrasci i kolekcije](../11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md). Sljedeće: EF Core (12.8-12.14), gdje se isti LINQ upiti izvršavaju nad bazom.
+> Knjiga (2. izdanje): poglavlje 12, odjeljci 12.1-12.7 (str. 524-545); poglavlje 11, odjeljci 11.1-11.7 (str. 479-502). Prethodno: [11 - N-torke, zapisi, obrasci i kolekcije](../11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md). Sljedeće: [13 - EF Core, repozitorij i servis](../13-Vjezbe/13%20-%20EF%20Core,%20repozitorij%20i%20servis.md), gdje se isti LINQ upiti izvršavaju nad bazom.
 
 > [!NOTE]
 > **Cilj ove vježbe**

@@ -21,6 +21,7 @@ Materijali za vježbe iz predmeta **Objektno-orijentisani programski jezici (OOP
 | 10  | [Izuzeci, nullable tipovi i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) | 7.7, 8.2-8.4 (str. 281-337) | [Izuzeci](10-Vjezbe/Izuzeci), [Ocjene](10-Vjezbe/Ocjene), [NullableDemo](10-Vjezbe/NullableDemo), [Prosirenja](10-Vjezbe/Prosirenja), [StablaIAnonimniTipovi](10-Vjezbe/StablaIAnonimniTipovi) |
 | 11  | [N-torke, zapisi, obrasci i kolekcije](11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md) | 8.5-8.7, 10 (str. 338-361, 434-478) | [NTorke](11-Vjezbe/NTorke), [Zapisi](11-Vjezbe/Zapisi), [Obrasci](11-Vjezbe/Obrasci), [Kolekcije](11-Vjezbe/Kolekcije), [Statistika](11-Vjezbe/Statistika), [Evidencija](11-Vjezbe/Evidencija), [Postfiks](11-Vjezbe/Postfiks) |
 | 12  | [LINQ i asinhrono programiranje](12-Vjezbe/12%20-%20LINQ%20i%20asinhrono%20programiranje.md) | 12.1-12.7, 11.1-11.7 (str. 524-545, 479-502) | [Linq](12-Vjezbe/Linq), [Prodavnica](12-Vjezbe/Prodavnica), [Asinhrono](12-Vjezbe/Asinhrono), [Preuzimanja](12-Vjezbe/Preuzimanja), [Fajlovi](12-Vjezbe/Fajlovi) |
+| 13  | [EF Core, repozitorij i servis](13-Vjezbe/13%20-%20EF%20Core,%20repozitorij%20i%20servis.md) | 12.8-12.13, 6.6, 5.10.2 (str. 545-555, 224-225, 191-192) | [Biblioteka](13-Vjezbe/Biblioteka), [Posudbe](13-Vjezbe/Posudbe) |
 
 ## Preuzimanje i pokretanje
 
@@ -108,4 +109,4 @@ Udžbenik: _[Objektno-orijentisano programiranje u C#](https://drive.google.com/
 | 8   | Napredne jezičke mogućnosti | [10 - Izuzeci, nullable i metode proširenja](10-Vjezbe/10%20-%20Izuzeci,%20nullable%20i%20metode%20prosirenja.md) (8.2-8.4), [11 - N-torke, zapisi, obrasci i kolekcije](11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md) (8.5-8.7) |
 | 10  | Kolekcije | [11 - N-torke, zapisi, obrasci i kolekcije](11-Vjezbe/11%20-%20N-torke,%20zapisi,%20obrasci%20i%20kolekcije.md) |
 | 11  | Asinhrono i konkurentno programiranje | [12 - LINQ i asinhrono programiranje](12-Vjezbe/12%20-%20LINQ%20i%20asinhrono%20programiranje.md) (11.1-11.7) |
-| 12  | Pristup podacima: LINQ i EF Core | [12 - LINQ i asinhrono programiranje](12-Vjezbe/12%20-%20LINQ%20i%20asinhrono%20programiranje.md) (12.1-12.7) |
+| 12  | Pristup podacima: LINQ i EF Core | [12 - LINQ i asinhrono programiranje](12-Vjezbe/12%20-%20LINQ%20i%20asinhrono%20programiranje.md) (12.1-12.7), [13 - EF Core, repozitorij i servis](13-Vjezbe/13%20-%20EF%20Core,%20repozitorij%20i%20servis.md) (12.8-12.13) |

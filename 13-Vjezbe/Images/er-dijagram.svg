@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">
+  <title>ER dijagram baze biblioteka.db</title>
+  <rect width="760" height="190" fill="#ffffff"/>
+  <g stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="20" y="14" width="260" height="96" rx="4" fill="#ffffff"/>
+    <path d="M20 46V18a4 4 0 0 1 4-4H276a4 4 0 0 1 4 4V46z" fill="#edf4fb"/>
+    <rect x="480" y="14" width="260" height="160" rx="4" fill="#ffffff"/>
+    <path d="M480 46V18a4 4 0 0 1 4-4H736a4 4 0 0 1 4 4V46z" fill="#edf4fb"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#111827">
+    <text x="36" y="36">Autori</text>
+    <text x="496" y="36">Knjige</text>
+  </g>
+  <g font-size="14" fill="#1f2937">
+    <text x="76" y="67">Id</text><text x="180" y="67">INTEGER</text>
+    <text x="76" y="97">Ime</text><text x="180" y="97">TEXT</text>
+    <text x="536" y="67">Id</text><text x="640" y="67">INTEGER</text>
+    <text x="536" y="97">Naslov</text><text x="640" y="97">TEXT</text>
+    <text x="536" y="127">Godina</text><text x="640" y="127">INTEGER</text>
+    <text x="536" y="157">AutorId</text><text x="640" y="157">INTEGER</text>
+  </g>
+  <g font-size="13" font-weight="700">
+    <text x="36" y="67" fill="#1f5fa8">PK</text>
+    <text x="496" y="67" fill="#1f5fa8">PK</text>
+    <text x="496" y="157" fill="#8a5200">FK</text>
+  </g>
+  <g stroke="#1f2937" stroke-width="1.8" fill="none">
+    <path d="M280 62H380V152H480"/>
+    <path d="M292 54V70M299 54V70"/>
+    <path d="M464 152L480 143M464 152L480 161"/>
+    <circle cx="458" cy="152" r="6" fill="#ffffff"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1f2937">
+    <text x="308" y="54">1</text><text x="438" y="142">N</text>
+  </g>
+  <text x="370" y="112" font-size="13" fill="#374151" text-anchor="end">ima knjige</text>
+</svg>
